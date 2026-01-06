@@ -1,0 +1,8 @@
+# Computer Vision
+opencv-python>=4.8.0
+mediapipe>=0.10.0
+deepface>=0.0.79
+retinaface>=0.0.17
+
+# LangGraph
+langgraph>=0.0.40

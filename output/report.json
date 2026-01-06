@@ -1,0 +1,286 @@
+{
+  "video_info": {
+    "filename": "Facial_recognition_video.mp4",
+    "total_frames": 3326,
+    "frames_analyzed": 37,
+    "fps": 30.0,
+    "duration_seconds": 110.87,
+    "frame_skip": 90
+  },
+  "faces": {
+    "total_detections": 26,
+    "unique_faces": 19,
+    "face_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ]
+  },
+  "emotions": {
+    "distribution": {
+      "sad": 19.2,
+      "neutral": 23.1,
+      "fear": 11.5,
+      "angry": 3.8,
+      "happy": 30.8,
+      "surprise": 11.5
+    },
+    "dominant_emotion": "happy",
+    "total_analyzed": 26
+  },
+  "activities": {
+    "detected": [
+      "parado",
+      "em_pe",
+      "sem_pessoa",
+      "sentado",
+      "gesturing",
+      "em_movimento",
+      "sitting"
+    ],
+    "timeline": [
+      {
+        "activity": "parado",
+        "start_frame": 0,
+        "end_frame": 0,
+        "start_time": 0.0,
+        "end_time": 0.0
+      },
+      {
+        "activity": "em_pe",
+        "start_frame": 90,
+        "end_frame": 90,
+        "start_time": 3.0,
+        "end_time": 3.0
+      },
+      {
+        "activity": "parado",
+        "start_frame": 180,
+        "end_frame": 270,
+        "start_time": 6.0,
+        "end_time": 9.0
+      },
+      {
+        "activity": "sem_pessoa",
+        "start_frame": 360,
+        "end_frame": 540,
+        "start_time": 12.0,
+        "end_time": 18.0
+      },
+      {
+        "activity": "sentado",
+        "start_frame": 630,
+        "end_frame": 630,
+        "start_time": 21.0,
+        "end_time": 21.0
+      },
+      {
+        "activity": "em_pe",
+        "start_frame": 720,
+        "end_frame": 810,
+        "start_time": 24.0,
+        "end_time": 27.0
+      },
+      {
+        "activity": "sentado",
+        "start_frame": 900,
+        "end_frame": 900,
+        "start_time": 30.0,
+        "end_time": 30.0
+      },
+      {
+        "activity": "gesturing",
+        "start_frame": 990,
+        "end_frame": 1170,
+        "start_time": 33.0,
+        "end_time": 39.0
+      },
+      {
+        "activity": "sem_pessoa",
+        "start_frame": 1260,
+        "end_frame": 1260,
+        "start_time": 42.0,
+        "end_time": 42.0
+      },
+      {
+        "activity": "parado",
+        "start_frame": 1350,
+        "end_frame": 1350,
+        "start_time": 45.0,
+        "end_time": 45.0
+      },
+      {
+        "activity": "em_pe",
+        "start_frame": 1440,
+        "end_frame": 1530,
+        "start_time": 48.0,
+        "end_time": 51.0
+      },
+      {
+        "activity": "em_movimento",
+        "start_frame": 1620,
+        "end_frame": 1620,
+        "start_time": 54.0,
+        "end_time": 54.0
+      },
+      {
+        "activity": "sem_pessoa",
+        "start_frame": 1710,
+        "end_frame": 1710,
+        "start_time": 57.0,
+        "end_time": 57.0
+      },
+      {
+        "activity": "sentado",
+        "start_frame": 1800,
+        "end_frame": 1800,
+        "start_time": 60.0,
+        "end_time": 60.0
+      },
+      {
+        "activity": "em_pe",
+        "start_frame": 1890,
+        "end_frame": 1980,
+        "start_time": 63.0,
+        "end_time": 66.0
+      },
+      {
+        "activity": "sitting",
+        "start_frame": 2070,
+        "end_frame": 2160,
+        "start_time": 69.0,
+        "end_time": 72.0
+      },
+      {
+        "activity": "sem_pessoa",
+        "start_frame": 2250,
+        "end_frame": 2250,
+        "start_time": 75.0,
+        "end_time": 75.0
+      },
+      {
+        "activity": "sitting",
+        "start_frame": 2340,
+        "end_frame": 2340,
+        "start_time": 78.0,
+        "end_time": 78.0
+      },
+      {
+        "activity": "sem_pessoa",
+        "start_frame": 2430,
+        "end_frame": 2970,
+        "start_time": 81.0,
+        "end_time": 99.0
+      },
+      {
+        "activity": "gesturing",
+        "start_frame": 3060,
+        "end_frame": 3060,
+        "start_time": 102.0,
+        "end_time": 102.0
+      },
+      {
+        "activity": "parado",
+        "start_frame": 3150,
+        "end_frame": 3150,
+        "start_time": 105.0,
+        "end_time": 105.0
+      },
+      {
+        "activity": "em_pe",
+        "start_frame": 3240,
+        "end_frame": 3240,
+        "start_time": 108.0,
+        "end_time": 108.0
+      }
+    ],
+    "counts": {
+      "parado": 5,
+      "em_pe": 8,
+      "sem_pessoa": 13,
+      "sentado": 3,
+      "gesturing": 4,
+      "em_movimento": 1,
+      "sitting": 3
+    }
+  },
+  "anomalies": {
+    "total_count": 9,
+    "by_type": {
+      "unusual_pose": 9
+    },
+    "details": [
+      {
+        "frame": 540,
+        "type": "unusual_pose",
+        "description": "Unusual shoulder tilt detected: 162.0°",
+        "severity": "low"
+      },
+      {
+        "frame": 1890,
+        "type": "unusual_pose",
+        "description": "Unusual shoulder tilt detected: -168.7°",
+        "severity": "low"
+      },
+      {
+        "frame": 2070,
+        "type": "unusual_pose",
+        "description": "Unusual shoulder tilt detected: 162.1°",
+        "severity": "low"
+      },
+      {
+        "frame": 2160,
+        "type": "unusual_pose",
+        "description": "Unusual shoulder tilt detected: 151.9°",
+        "severity": "low"
+      },
+      {
+        "frame": 2250,
+        "type": "unusual_pose",
+        "description": "Unusual shoulder tilt detected: -129.7°",
+        "severity": "low"
+      },
+      {
+        "frame": 2340,
+        "type": "unusual_pose",
+        "description": "Unusual shoulder tilt detected: 87.7°",
+        "severity": "low"
+      },
+      {
+        "frame": 2520,
+        "type": "unusual_pose",
+        "description": "Unusual shoulder tilt detected: 67.7°",
+        "severity": "low"
+      },
+      {
+        "frame": 2610,
+        "type": "unusual_pose",
+        "description": "Unusual shoulder tilt detected: 152.9°",
+        "severity": "low"
+      },
+      {
+        "frame": 2700,
+        "type": "unusual_pose",
+        "description": "Unusual shoulder tilt detected: 142.6°",
+        "severity": "low"
+      }
+    ]
+  },
+  "summary_text": "Video analysis complete. 37 frames analyzed. 19 unique faces detected with predominantly happy expressions. Main activities: parado, em_pe, sem_pessoa, sentado, gesturing. 9 anomalies detected."
+}

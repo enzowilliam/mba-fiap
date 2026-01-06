@@ -1,0 +1,34 @@
+============================================================
+TECH CHALLENGE - FASE 4 - RESPOSTAS
+============================================================
+
+1. INFORMACOES DO VIDEO
+   Arquivo: Facial_recognition_video.mp4
+   Frames analisados: 37
+   Duracao: 110.9s
+
+2. RECONHECIMENTO FACIAL
+   Faces detectadas: 19
+
+3. ANALISE DE EMOCOES
+   Emocao dominante: happy
+   - happy: 30.8%
+   - neutral: 23.1%
+   - sad: 19.2%
+   - fear: 11.5%
+   - surprise: 11.5%
+   - angry: 3.8%
+
+4. ATIVIDADES DETECTADAS
+   ['parado', 'em_pe', 'sem_pessoa', 'sentado', 'gesturing', 'em_movimento', 'sitting']
+
+5. ANOMALIAS
+   Total: 9
+   - Frame 540: unusual_pose
+   - Frame 1890: unusual_pose
+   - Frame 2070: unusual_pose
+   - Frame 2160: unusual_pose
+   - Frame 2250: unusual_pose
+
+6. RESUMO
+   Video analysis complete. 37 frames analyzed. 19 unique faces detected with predominantly happy expressions. Main activities: parado, em_pe, sem_pessoa, sentado, gesturing. 9 anomalies detected.
