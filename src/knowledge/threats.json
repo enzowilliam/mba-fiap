@@ -1,0 +1,553 @@
+{
+  "stride_categories": {
+    "spoofing": {
+      "name": "Spoofing",
+      "description": "Impersonating something or someone else",
+      "security_property": "Authentication"
+    },
+    "tampering": {
+      "name": "Tampering",
+      "description": "Modifying data or code",
+      "security_property": "Integrity"
+    },
+    "repudiation": {
+      "name": "Repudiation",
+      "description": "Claiming to have not performed an action",
+      "security_property": "Non-repudiation"
+    },
+    "information_disclosure": {
+      "name": "Information Disclosure",
+      "description": "Exposing information to unauthorized parties",
+      "security_property": "Confidentiality"
+    },
+    "denial_of_service": {
+      "name": "Denial of Service",
+      "description": "Deny or degrade service to users",
+      "security_property": "Availability"
+    },
+    "elevation_of_privilege": {
+      "name": "Elevation of Privilege",
+      "description": "Gain capabilities without proper authorization",
+      "security_property": "Authorization"
+    }
+  },
+  "component_threats": {
+    "user": {
+      "applicable_categories": ["spoofing", "repudiation"],
+      "threats": [
+        {
+          "id": "USER-S-001",
+          "category": "spoofing",
+          "title": "User Identity Spoofing",
+          "description": "An attacker may impersonate a legitimate user to gain unauthorized access to the system.",
+          "impact": "high",
+          "likelihood": "medium"
+        },
+        {
+          "id": "USER-R-001",
+          "category": "repudiation",
+          "title": "User Action Repudiation",
+          "description": "A user may deny performing certain actions if there is insufficient logging and audit trails.",
+          "impact": "medium",
+          "likelihood": "medium"
+        }
+      ]
+    },
+    "server": {
+      "applicable_categories": ["spoofing", "tampering", "repudiation", "information_disclosure", "denial_of_service", "elevation_of_privilege"],
+      "threats": [
+        {
+          "id": "SRV-S-001",
+          "category": "spoofing",
+          "title": "Server Identity Spoofing",
+          "description": "An attacker may spoof a legitimate server using DNS hijacking or ARP spoofing to intercept traffic.",
+          "impact": "high",
+          "likelihood": "low"
+        },
+        {
+          "id": "SRV-T-001",
+          "category": "tampering",
+          "title": "Server Code Tampering",
+          "description": "An attacker may modify server-side code or configuration to alter application behavior.",
+          "impact": "critical",
+          "likelihood": "low"
+        },
+        {
+          "id": "SRV-R-001",
+          "category": "repudiation",
+          "title": "Server Action Repudiation",
+          "description": "Server actions may be denied if audit logging is insufficient or logs can be tampered with.",
+          "impact": "medium",
+          "likelihood": "medium"
+        },
+        {
+          "id": "SRV-I-001",
+          "category": "information_disclosure",
+          "title": "Server Information Disclosure",
+          "description": "Sensitive information may be exposed through error messages, debug endpoints, or misconfigured headers.",
+          "impact": "high",
+          "likelihood": "medium"
+        },
+        {
+          "id": "SRV-D-001",
+          "category": "denial_of_service",
+          "title": "Server Denial of Service",
+          "description": "Server resources may be exhausted through resource-intensive requests or volumetric attacks.",
+          "impact": "high",
+          "likelihood": "medium"
+        },
+        {
+          "id": "SRV-E-001",
+          "category": "elevation_of_privilege",
+          "title": "Server Privilege Escalation",
+          "description": "An attacker may exploit vulnerabilities to gain elevated privileges on the server.",
+          "impact": "critical",
+          "likelihood": "low"
+        }
+      ]
+    },
+    "database": {
+      "applicable_categories": ["tampering", "repudiation", "information_disclosure", "denial_of_service", "elevation_of_privilege"],
+      "threats": [
+        {
+          "id": "DB-T-001",
+          "category": "tampering",
+          "title": "Database Data Tampering",
+          "description": "An attacker may modify, insert, or delete data through SQL injection or compromised credentials.",
+          "impact": "critical",
+          "likelihood": "medium"
+        },
+        {
+          "id": "DB-R-001",
+          "category": "repudiation",
+          "title": "Database Transaction Repudiation",
+          "description": "Database modifications may be denied if transaction logging is insufficient.",
+          "impact": "medium",
+          "likelihood": "low"
+        },
+        {
+          "id": "DB-I-001",
+          "category": "information_disclosure",
+          "title": "Database Information Disclosure",
+          "description": "Sensitive data may be exposed through SQL injection, backup theft, or unencrypted connections.",
+          "impact": "critical",
+          "likelihood": "medium"
+        },
+        {
+          "id": "DB-D-001",
+          "category": "denial_of_service",
+          "title": "Database Denial of Service",
+          "description": "Database availability may be impacted through resource-exhausting queries or connection flooding.",
+          "impact": "high",
+          "likelihood": "medium"
+        },
+        {
+          "id": "DB-E-001",
+          "category": "elevation_of_privilege",
+          "title": "Database Privilege Escalation",
+          "description": "An attacker may escalate database privileges through misconfigured permissions or exploitation.",
+          "impact": "critical",
+          "likelihood": "low"
+        }
+      ]
+    },
+    "api": {
+      "applicable_categories": ["spoofing", "tampering", "repudiation", "information_disclosure", "denial_of_service", "elevation_of_privilege"],
+      "threats": [
+        {
+          "id": "API-S-001",
+          "category": "spoofing",
+          "title": "API Authentication Bypass",
+          "description": "An attacker may bypass API authentication through token theft, weak credentials, or implementation flaws.",
+          "impact": "critical",
+          "likelihood": "medium"
+        },
+        {
+          "id": "API-T-001",
+          "category": "tampering",
+          "title": "API Request Tampering",
+          "description": "API requests may be intercepted and modified to alter application behavior or data.",
+          "impact": "high",
+          "likelihood": "medium"
+        },
+        {
+          "id": "API-R-001",
+          "category": "repudiation",
+          "title": "API Call Repudiation",
+          "description": "API calls may be denied if request logging is insufficient or logs are not tamper-proof.",
+          "impact": "medium",
+          "likelihood": "medium"
+        },
+        {
+          "id": "API-I-001",
+          "category": "information_disclosure",
+          "title": "API Information Disclosure",
+          "description": "Sensitive data may be exposed through verbose error messages, excessive data in responses, or CORS misconfiguration.",
+          "impact": "high",
+          "likelihood": "high"
+        },
+        {
+          "id": "API-D-001",
+          "category": "denial_of_service",
+          "title": "API Denial of Service",
+          "description": "API availability may be impacted through rate limit bypass, resource-intensive endpoints, or volumetric attacks.",
+          "impact": "high",
+          "likelihood": "medium"
+        },
+        {
+          "id": "API-E-001",
+          "category": "elevation_of_privilege",
+          "title": "API Authorization Bypass",
+          "description": "An attacker may access unauthorized resources through broken object level authorization (BOLA) or function level authorization.",
+          "impact": "critical",
+          "likelihood": "medium"
+        }
+      ]
+    },
+    "load_balancer": {
+      "applicable_categories": ["denial_of_service"],
+      "threats": [
+        {
+          "id": "LB-D-001",
+          "category": "denial_of_service",
+          "title": "Load Balancer Overload",
+          "description": "Load balancer capacity may be exceeded through distributed denial of service attacks.",
+          "impact": "high",
+          "likelihood": "medium"
+        },
+        {
+          "id": "LB-D-002",
+          "category": "denial_of_service",
+          "title": "Backend Server Exhaustion",
+          "description": "Uneven load distribution may cause some backend servers to be overwhelmed while others are underutilized.",
+          "impact": "medium",
+          "likelihood": "low"
+        }
+      ]
+    },
+    "firewall": {
+      "applicable_categories": ["spoofing", "tampering", "denial_of_service", "elevation_of_privilege"],
+      "threats": [
+        {
+          "id": "FW-S-001",
+          "category": "spoofing",
+          "title": "Firewall Rule Bypass via IP Spoofing",
+          "description": "Attackers may spoof trusted IP addresses to bypass firewall rules.",
+          "impact": "high",
+          "likelihood": "low"
+        },
+        {
+          "id": "FW-T-001",
+          "category": "tampering",
+          "title": "Firewall Configuration Tampering",
+          "description": "Unauthorized modification of firewall rules may allow malicious traffic.",
+          "impact": "critical",
+          "likelihood": "low"
+        },
+        {
+          "id": "FW-D-001",
+          "category": "denial_of_service",
+          "title": "Firewall Resource Exhaustion",
+          "description": "Firewall may be overwhelmed by high volume of connections or state table exhaustion.",
+          "impact": "high",
+          "likelihood": "medium"
+        },
+        {
+          "id": "FW-E-001",
+          "category": "elevation_of_privilege",
+          "title": "Firewall Management Access",
+          "description": "Unauthorized access to firewall management interface may allow complete network compromise.",
+          "impact": "critical",
+          "likelihood": "low"
+        }
+      ]
+    },
+    "cloud_service": {
+      "applicable_categories": ["spoofing", "tampering", "information_disclosure", "denial_of_service", "elevation_of_privilege"],
+      "threats": [
+        {
+          "id": "CS-S-001",
+          "category": "spoofing",
+          "title": "Cloud Service Account Takeover",
+          "description": "Cloud service accounts may be compromised through credential theft or social engineering.",
+          "impact": "critical",
+          "likelihood": "medium"
+        },
+        {
+          "id": "CS-T-001",
+          "category": "tampering",
+          "title": "Cloud Resource Tampering",
+          "description": "Cloud resources may be modified through compromised IAM credentials or misconfigured permissions.",
+          "impact": "high",
+          "likelihood": "medium"
+        },
+        {
+          "id": "CS-I-001",
+          "category": "information_disclosure",
+          "title": "Cloud Data Exposure",
+          "description": "Data may be exposed through misconfigured storage buckets, snapshots, or backup policies.",
+          "impact": "critical",
+          "likelihood": "high"
+        },
+        {
+          "id": "CS-D-001",
+          "category": "denial_of_service",
+          "title": "Cloud Service Disruption",
+          "description": "Cloud services may be disrupted through resource deletion, quota exhaustion, or billing attacks.",
+          "impact": "high",
+          "likelihood": "medium"
+        },
+        {
+          "id": "CS-E-001",
+          "category": "elevation_of_privilege",
+          "title": "Cloud IAM Privilege Escalation",
+          "description": "Attackers may escalate privileges through misconfigured IAM roles or permission boundaries.",
+          "impact": "critical",
+          "likelihood": "medium"
+        }
+      ]
+    },
+    "storage": {
+      "applicable_categories": ["tampering", "information_disclosure", "denial_of_service"],
+      "threats": [
+        {
+          "id": "STR-T-001",
+          "category": "tampering",
+          "title": "Storage Data Tampering",
+          "description": "Stored data may be modified or corrupted through unauthorized access or ransomware.",
+          "impact": "high",
+          "likelihood": "medium"
+        },
+        {
+          "id": "STR-I-001",
+          "category": "information_disclosure",
+          "title": "Storage Data Exposure",
+          "description": "Sensitive files may be exposed through misconfigured access controls or public bucket policies.",
+          "impact": "critical",
+          "likelihood": "high"
+        },
+        {
+          "id": "STR-D-001",
+          "category": "denial_of_service",
+          "title": "Storage Availability Attack",
+          "description": "Storage availability may be impacted through deletion attacks or quota exhaustion.",
+          "impact": "high",
+          "likelihood": "medium"
+        }
+      ]
+    },
+    "cache": {
+      "applicable_categories": ["tampering", "information_disclosure", "denial_of_service"],
+      "threats": [
+        {
+          "id": "CACHE-T-001",
+          "category": "tampering",
+          "title": "Cache Poisoning",
+          "description": "Cached data may be poisoned to serve malicious content to users.",
+          "impact": "high",
+          "likelihood": "medium"
+        },
+        {
+          "id": "CACHE-I-001",
+          "category": "information_disclosure",
+          "title": "Cache Data Leakage",
+          "description": "Sensitive data may be exposed through unencrypted cache access or cache side-channel attacks.",
+          "impact": "high",
+          "likelihood": "medium"
+        },
+        {
+          "id": "CACHE-D-001",
+          "category": "denial_of_service",
+          "title": "Cache Exhaustion",
+          "description": "Cache may be exhausted through cache busting attacks causing backend overload.",
+          "impact": "medium",
+          "likelihood": "medium"
+        }
+      ]
+    },
+    "queue": {
+      "applicable_categories": ["tampering", "repudiation", "information_disclosure", "denial_of_service"],
+      "threats": [
+        {
+          "id": "Q-T-001",
+          "category": "tampering",
+          "title": "Message Tampering",
+          "description": "Messages in queue may be modified to alter application behavior.",
+          "impact": "high",
+          "likelihood": "low"
+        },
+        {
+          "id": "Q-R-001",
+          "category": "repudiation",
+          "title": "Message Delivery Repudiation",
+          "description": "Message delivery may be denied without proper acknowledgment and logging mechanisms.",
+          "impact": "medium",
+          "likelihood": "medium"
+        },
+        {
+          "id": "Q-I-001",
+          "category": "information_disclosure",
+          "title": "Queue Message Disclosure",
+          "description": "Sensitive data in messages may be exposed through unencrypted transport or storage.",
+          "impact": "high",
+          "likelihood": "medium"
+        },
+        {
+          "id": "Q-D-001",
+          "category": "denial_of_service",
+          "title": "Queue Flooding",
+          "description": "Queue may be overwhelmed with messages causing processing delays or failures.",
+          "impact": "high",
+          "likelihood": "medium"
+        }
+      ]
+    },
+    "container": {
+      "applicable_categories": ["tampering", "information_disclosure", "denial_of_service", "elevation_of_privilege"],
+      "threats": [
+        {
+          "id": "CTR-T-001",
+          "category": "tampering",
+          "title": "Container Image Tampering",
+          "description": "Container images may be modified to include malicious code or backdoors.",
+          "impact": "critical",
+          "likelihood": "medium"
+        },
+        {
+          "id": "CTR-I-001",
+          "category": "information_disclosure",
+          "title": "Container Secret Exposure",
+          "description": "Secrets may be exposed through environment variables, mounted volumes, or image layers.",
+          "impact": "critical",
+          "likelihood": "high"
+        },
+        {
+          "id": "CTR-D-001",
+          "category": "denial_of_service",
+          "title": "Container Resource Exhaustion",
+          "description": "Containers may consume excessive resources affecting other containers or host system.",
+          "impact": "medium",
+          "likelihood": "medium"
+        },
+        {
+          "id": "CTR-E-001",
+          "category": "elevation_of_privilege",
+          "title": "Container Escape",
+          "description": "Attackers may escape container isolation to access host system or other containers.",
+          "impact": "critical",
+          "likelihood": "low"
+        }
+      ]
+    },
+    "lambda": {
+      "applicable_categories": ["tampering", "information_disclosure", "denial_of_service", "elevation_of_privilege"],
+      "threats": [
+        {
+          "id": "FN-T-001",
+          "category": "tampering",
+          "title": "Function Code Tampering",
+          "description": "Serverless function code may be modified through compromised deployment credentials.",
+          "impact": "critical",
+          "likelihood": "low"
+        },
+        {
+          "id": "FN-I-001",
+          "category": "information_disclosure",
+          "title": "Function Secret Exposure",
+          "description": "Secrets may be exposed through environment variables, logs, or temporary storage.",
+          "impact": "high",
+          "likelihood": "medium"
+        },
+        {
+          "id": "FN-D-001",
+          "category": "denial_of_service",
+          "title": "Function Invocation Exhaustion",
+          "description": "Concurrent execution limits may be exhausted preventing legitimate invocations.",
+          "impact": "medium",
+          "likelihood": "medium"
+        },
+        {
+          "id": "FN-E-001",
+          "category": "elevation_of_privilege",
+          "title": "Function IAM Role Abuse",
+          "description": "Overly permissive IAM roles attached to functions may be exploited for privilege escalation.",
+          "impact": "critical",
+          "likelihood": "medium"
+        }
+      ]
+    },
+    "cdn": {
+      "applicable_categories": ["tampering", "information_disclosure", "denial_of_service"],
+      "threats": [
+        {
+          "id": "CDN-T-001",
+          "category": "tampering",
+          "title": "CDN Cache Poisoning",
+          "description": "CDN cache may be poisoned to serve malicious content globally.",
+          "impact": "critical",
+          "likelihood": "low"
+        },
+        {
+          "id": "CDN-I-001",
+          "category": "information_disclosure",
+          "title": "CDN Origin Exposure",
+          "description": "Origin server may be exposed bypassing CDN security controls.",
+          "impact": "high",
+          "likelihood": "medium"
+        },
+        {
+          "id": "CDN-D-001",
+          "category": "denial_of_service",
+          "title": "CDN Bypass Attack",
+          "description": "CDN protection may be bypassed to directly attack origin servers.",
+          "impact": "high",
+          "likelihood": "medium"
+        }
+      ]
+    }
+  },
+  "data_flow_threats": [
+    {
+      "id": "DF-T-001",
+      "category": "tampering",
+      "title": "Data in Transit Tampering",
+      "description": "Data flowing between components may be intercepted and modified through man-in-the-middle attacks.",
+      "impact": "high",
+      "likelihood": "medium"
+    },
+    {
+      "id": "DF-I-001",
+      "category": "information_disclosure",
+      "title": "Data in Transit Interception",
+      "description": "Unencrypted data flows may be intercepted revealing sensitive information.",
+      "impact": "high",
+      "likelihood": "medium"
+    },
+    {
+      "id": "DF-R-001",
+      "category": "repudiation",
+      "title": "Data Transfer Repudiation",
+      "description": "Data transfers between components may be denied without proper logging.",
+      "impact": "medium",
+      "likelihood": "medium"
+    }
+  ],
+  "trust_boundary_threats": [
+    {
+      "id": "TB-S-001",
+      "category": "spoofing",
+      "title": "Trust Boundary Bypass",
+      "description": "Attackers may bypass trust boundaries through network segmentation failures.",
+      "impact": "critical",
+      "likelihood": "low"
+    },
+    {
+      "id": "TB-E-001",
+      "category": "elevation_of_privilege",
+      "title": "Cross-Boundary Privilege Escalation",
+      "description": "Compromising a component in one trust zone may enable access to more privileged zones.",
+      "impact": "critical",
+      "likelihood": "medium"
+    }
+  ]
+}

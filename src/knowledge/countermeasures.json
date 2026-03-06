@@ -1,0 +1,655 @@
+{
+  "countermeasures": {
+    "USER-S-001": [
+      {
+        "id": "CM-USER-S-001-1",
+        "title": "Implement Multi-Factor Authentication",
+        "description": "Require MFA for all user authentication to prevent credential-based attacks.",
+        "priority": "high",
+        "implementation": "Use TOTP, hardware tokens, or push notifications as second factor."
+      },
+      {
+        "id": "CM-USER-S-001-2",
+        "title": "Implement Strong Password Policies",
+        "description": "Enforce password complexity, length, and rotation requirements.",
+        "priority": "medium",
+        "implementation": "Minimum 12 characters, complexity rules, check against known breached passwords."
+      }
+    ],
+    "USER-R-001": [
+      {
+        "id": "CM-USER-R-001-1",
+        "title": "Implement Comprehensive Audit Logging",
+        "description": "Log all user actions with timestamps, source IP, and session identifiers.",
+        "priority": "high",
+        "implementation": "Use centralized logging with tamper-evident storage."
+      },
+      {
+        "id": "CM-USER-R-001-2",
+        "title": "Implement Digital Signatures",
+        "description": "Require digital signatures for sensitive transactions.",
+        "priority": "medium",
+        "implementation": "Use PKI-based signatures for critical operations."
+      }
+    ],
+    "SRV-S-001": [
+      {
+        "id": "CM-SRV-S-001-1",
+        "title": "Implement TLS Certificate Pinning",
+        "description": "Pin server certificates to prevent man-in-the-middle attacks.",
+        "priority": "high",
+        "implementation": "Configure certificate pinning in clients and use HSTS."
+      },
+      {
+        "id": "CM-SRV-S-001-2",
+        "title": "Enable DNSSEC",
+        "description": "Use DNSSEC to prevent DNS spoofing attacks.",
+        "priority": "medium",
+        "implementation": "Configure DNSSEC for all domain records."
+      }
+    ],
+    "SRV-T-001": [
+      {
+        "id": "CM-SRV-T-001-1",
+        "title": "Implement File Integrity Monitoring",
+        "description": "Monitor server files for unauthorized changes.",
+        "priority": "high",
+        "implementation": "Use tools like AIDE, Tripwire, or cloud-native integrity services."
+      },
+      {
+        "id": "CM-SRV-T-001-2",
+        "title": "Implement Immutable Infrastructure",
+        "description": "Use immutable server deployments to prevent runtime modifications.",
+        "priority": "high",
+        "implementation": "Deploy via containers or AMIs, never modify running servers."
+      }
+    ],
+    "SRV-R-001": [
+      {
+        "id": "CM-SRV-R-001-1",
+        "title": "Implement Centralized Logging",
+        "description": "Send all logs to centralized, tamper-proof storage.",
+        "priority": "high",
+        "implementation": "Use SIEM solutions with write-once storage."
+      }
+    ],
+    "SRV-I-001": [
+      {
+        "id": "CM-SRV-I-001-1",
+        "title": "Disable Debug Endpoints in Production",
+        "description": "Remove or protect debug endpoints and verbose error messages.",
+        "priority": "high",
+        "implementation": "Configure production error handling to log details but display generic messages."
+      },
+      {
+        "id": "CM-SRV-I-001-2",
+        "title": "Implement Security Headers",
+        "description": "Configure security headers to prevent information leakage.",
+        "priority": "medium",
+        "implementation": "Set X-Content-Type-Options, X-Frame-Options, remove Server header."
+      }
+    ],
+    "SRV-D-001": [
+      {
+        "id": "CM-SRV-D-001-1",
+        "title": "Implement Rate Limiting",
+        "description": "Limit request rates to prevent resource exhaustion.",
+        "priority": "high",
+        "implementation": "Configure rate limits at load balancer and application level."
+      },
+      {
+        "id": "CM-SRV-D-001-2",
+        "title": "Enable Auto-Scaling",
+        "description": "Configure auto-scaling to handle traffic spikes.",
+        "priority": "high",
+        "implementation": "Set up horizontal scaling with appropriate min/max limits."
+      }
+    ],
+    "SRV-E-001": [
+      {
+        "id": "CM-SRV-E-001-1",
+        "title": "Apply Least Privilege Principle",
+        "description": "Run services with minimum required permissions.",
+        "priority": "high",
+        "implementation": "Use dedicated service accounts with restricted permissions."
+      },
+      {
+        "id": "CM-SRV-E-001-2",
+        "title": "Keep Systems Patched",
+        "description": "Regularly apply security patches to prevent exploitation.",
+        "priority": "critical",
+        "implementation": "Implement automated patching with proper testing pipeline."
+      }
+    ],
+    "DB-T-001": [
+      {
+        "id": "CM-DB-T-001-1",
+        "title": "Use Parameterized Queries",
+        "description": "Prevent SQL injection through parameterized queries.",
+        "priority": "critical",
+        "implementation": "Use ORM or prepared statements for all database queries."
+      },
+      {
+        "id": "CM-DB-T-001-2",
+        "title": "Implement Database Activity Monitoring",
+        "description": "Monitor and alert on suspicious database activities.",
+        "priority": "high",
+        "implementation": "Deploy DAM solution to detect unauthorized modifications."
+      }
+    ],
+    "DB-R-001": [
+      {
+        "id": "CM-DB-R-001-1",
+        "title": "Enable Transaction Logging",
+        "description": "Log all database transactions with full audit trail.",
+        "priority": "high",
+        "implementation": "Configure binary logging and transaction audit tables."
+      }
+    ],
+    "DB-I-001": [
+      {
+        "id": "CM-DB-I-001-1",
+        "title": "Implement Encryption at Rest",
+        "description": "Encrypt database storage to protect data at rest.",
+        "priority": "critical",
+        "implementation": "Use TDE or filesystem-level encryption with secure key management."
+      },
+      {
+        "id": "CM-DB-I-001-2",
+        "title": "Implement Encryption in Transit",
+        "description": "Encrypt all database connections using TLS.",
+        "priority": "critical",
+        "implementation": "Configure TLS 1.2+ for all database connections."
+      },
+      {
+        "id": "CM-DB-I-001-3",
+        "title": "Implement Data Masking",
+        "description": "Mask sensitive data for non-production environments.",
+        "priority": "high",
+        "implementation": "Use dynamic data masking for development and testing."
+      }
+    ],
+    "DB-D-001": [
+      {
+        "id": "CM-DB-D-001-1",
+        "title": "Implement Connection Pooling",
+        "description": "Use connection pooling to prevent connection exhaustion.",
+        "priority": "high",
+        "implementation": "Configure connection pool with appropriate limits."
+      },
+      {
+        "id": "CM-DB-D-001-2",
+        "title": "Implement Query Timeouts",
+        "description": "Set query timeouts to prevent long-running queries.",
+        "priority": "medium",
+        "implementation": "Configure statement timeouts at application and database level."
+      }
+    ],
+    "DB-E-001": [
+      {
+        "id": "CM-DB-E-001-1",
+        "title": "Implement Role-Based Access Control",
+        "description": "Use RBAC to limit database access based on roles.",
+        "priority": "critical",
+        "implementation": "Define roles with minimum required permissions."
+      },
+      {
+        "id": "CM-DB-E-001-2",
+        "title": "Separate Admin Credentials",
+        "description": "Use separate credentials for admin and application access.",
+        "priority": "high",
+        "implementation": "Application accounts should never have DDL privileges."
+      }
+    ],
+    "API-S-001": [
+      {
+        "id": "CM-API-S-001-1",
+        "title": "Implement OAuth 2.0/OIDC",
+        "description": "Use industry-standard authentication protocols.",
+        "priority": "critical",
+        "implementation": "Implement OAuth 2.0 with PKCE for public clients."
+      },
+      {
+        "id": "CM-API-S-001-2",
+        "title": "Implement JWT Validation",
+        "description": "Properly validate all JWT tokens including signature and claims.",
+        "priority": "critical",
+        "implementation": "Validate issuer, audience, expiration, and signature."
+      }
+    ],
+    "API-T-001": [
+      {
+        "id": "CM-API-T-001-1",
+        "title": "Enforce HTTPS",
+        "description": "Require HTTPS for all API communications.",
+        "priority": "critical",
+        "implementation": "Redirect HTTP to HTTPS, enable HSTS."
+      },
+      {
+        "id": "CM-API-T-001-2",
+        "title": "Implement Request Signing",
+        "description": "Sign API requests to detect tampering.",
+        "priority": "medium",
+        "implementation": "Use HMAC or RSA signatures for sensitive operations."
+      }
+    ],
+    "API-R-001": [
+      {
+        "id": "CM-API-R-001-1",
+        "title": "Log All API Calls",
+        "description": "Maintain comprehensive logs of all API requests.",
+        "priority": "high",
+        "implementation": "Log request ID, timestamp, user, endpoint, and response code."
+      }
+    ],
+    "API-I-001": [
+      {
+        "id": "CM-API-I-001-1",
+        "title": "Implement Proper Error Handling",
+        "description": "Return generic error messages without sensitive details.",
+        "priority": "high",
+        "implementation": "Log detailed errors server-side, return safe messages to clients."
+      },
+      {
+        "id": "CM-API-I-001-2",
+        "title": "Implement Response Filtering",
+        "description": "Filter API responses to include only necessary data.",
+        "priority": "high",
+        "implementation": "Use DTOs to control what data is exposed in responses."
+      }
+    ],
+    "API-D-001": [
+      {
+        "id": "CM-API-D-001-1",
+        "title": "Implement Rate Limiting",
+        "description": "Limit API request rates per client.",
+        "priority": "critical",
+        "implementation": "Use token bucket or sliding window rate limiting."
+      },
+      {
+        "id": "CM-API-D-001-2",
+        "title": "Implement Request Throttling",
+        "description": "Throttle requests during high load.",
+        "priority": "high",
+        "implementation": "Return 429 status with Retry-After header."
+      }
+    ],
+    "API-E-001": [
+      {
+        "id": "CM-API-E-001-1",
+        "title": "Implement Object-Level Authorization",
+        "description": "Verify user authorization for each resource access.",
+        "priority": "critical",
+        "implementation": "Check ownership/permissions for every resource request."
+      },
+      {
+        "id": "CM-API-E-001-2",
+        "title": "Implement Function-Level Authorization",
+        "description": "Restrict API functions based on user roles.",
+        "priority": "critical",
+        "implementation": "Verify role permissions for admin/sensitive endpoints."
+      }
+    ],
+    "LB-D-001": [
+      {
+        "id": "CM-LB-D-001-1",
+        "title": "Implement DDoS Protection",
+        "description": "Use DDoS mitigation services to protect load balancer.",
+        "priority": "critical",
+        "implementation": "Enable AWS Shield, Cloudflare, or similar DDoS protection."
+      },
+      {
+        "id": "CM-LB-D-001-2",
+        "title": "Configure Connection Limits",
+        "description": "Limit concurrent connections per client IP.",
+        "priority": "high",
+        "implementation": "Set connection limits and timeouts at load balancer."
+      }
+    ],
+    "LB-D-002": [
+      {
+        "id": "CM-LB-D-002-1",
+        "title": "Implement Health Checks",
+        "description": "Configure comprehensive health checks for backends.",
+        "priority": "high",
+        "implementation": "Use active health checks with appropriate intervals."
+      }
+    ],
+    "FW-S-001": [
+      {
+        "id": "CM-FW-S-001-1",
+        "title": "Enable Ingress Filtering",
+        "description": "Implement BCP38 ingress filtering to prevent IP spoofing.",
+        "priority": "high",
+        "implementation": "Configure uRPF or explicit ingress ACLs."
+      }
+    ],
+    "FW-T-001": [
+      {
+        "id": "CM-FW-T-001-1",
+        "title": "Implement Change Management",
+        "description": "Require approval workflow for firewall changes.",
+        "priority": "critical",
+        "implementation": "Use infrastructure-as-code with review process."
+      }
+    ],
+    "FW-D-001": [
+      {
+        "id": "CM-FW-D-001-1",
+        "title": "Implement Connection Tracking Limits",
+        "description": "Configure appropriate connection tracking table sizes.",
+        "priority": "high",
+        "implementation": "Tune conntrack limits based on expected traffic."
+      }
+    ],
+    "FW-E-001": [
+      {
+        "id": "CM-FW-E-001-1",
+        "title": "Restrict Management Access",
+        "description": "Limit firewall management to dedicated admin networks.",
+        "priority": "critical",
+        "implementation": "Use jump hosts and MFA for management access."
+      }
+    ],
+    "CS-S-001": [
+      {
+        "id": "CM-CS-S-001-1",
+        "title": "Enable MFA for Cloud Accounts",
+        "description": "Require MFA for all cloud console and API access.",
+        "priority": "critical",
+        "implementation": "Enforce MFA at organization level, use hardware keys for root."
+      }
+    ],
+    "CS-T-001": [
+      {
+        "id": "CM-CS-T-001-1",
+        "title": "Enable CloudTrail/Activity Logging",
+        "description": "Log all cloud API calls for audit trail.",
+        "priority": "critical",
+        "implementation": "Enable all-region logging with log file validation."
+      }
+    ],
+    "CS-I-001": [
+      {
+        "id": "CM-CS-I-001-1",
+        "title": "Review Storage Access Policies",
+        "description": "Regularly audit storage bucket policies.",
+        "priority": "critical",
+        "implementation": "Use cloud security posture management tools."
+      },
+      {
+        "id": "CM-CS-I-001-2",
+        "title": "Block Public Access by Default",
+        "description": "Configure account-level public access blocks.",
+        "priority": "critical",
+        "implementation": "Enable S3 Block Public Access at account level."
+      }
+    ],
+    "CS-D-001": [
+      {
+        "id": "CM-CS-D-001-1",
+        "title": "Implement Resource Protection",
+        "description": "Enable deletion protection for critical resources.",
+        "priority": "high",
+        "implementation": "Enable termination protection and resource locks."
+      }
+    ],
+    "CS-E-001": [
+      {
+        "id": "CM-CS-E-001-1",
+        "title": "Implement Least Privilege IAM",
+        "description": "Follow least privilege principle for all IAM roles.",
+        "priority": "critical",
+        "implementation": "Use IAM Access Analyzer and regular permission reviews."
+      }
+    ],
+    "STR-T-001": [
+      {
+        "id": "CM-STR-T-001-1",
+        "title": "Enable Versioning",
+        "description": "Enable object versioning to protect against tampering.",
+        "priority": "high",
+        "implementation": "Enable versioning and MFA delete for critical buckets."
+      }
+    ],
+    "STR-I-001": [
+      {
+        "id": "CM-STR-I-001-1",
+        "title": "Implement Access Controls",
+        "description": "Configure strict access controls for storage.",
+        "priority": "critical",
+        "implementation": "Use bucket policies and ACLs with least privilege."
+      }
+    ],
+    "STR-D-001": [
+      {
+        "id": "CM-STR-D-001-1",
+        "title": "Implement Cross-Region Replication",
+        "description": "Replicate data across regions for availability.",
+        "priority": "high",
+        "implementation": "Configure CRR with versioning enabled."
+      }
+    ],
+    "CACHE-T-001": [
+      {
+        "id": "CM-CACHE-T-001-1",
+        "title": "Implement Cache Key Validation",
+        "description": "Validate and sanitize cache keys to prevent poisoning.",
+        "priority": "high",
+        "implementation": "Use consistent key generation with input validation."
+      }
+    ],
+    "CACHE-I-001": [
+      {
+        "id": "CM-CACHE-I-001-1",
+        "title": "Enable Cache Encryption",
+        "description": "Encrypt data at rest and in transit for cache.",
+        "priority": "high",
+        "implementation": "Enable TLS and at-rest encryption for Redis/Memcached."
+      }
+    ],
+    "CACHE-D-001": [
+      {
+        "id": "CM-CACHE-D-001-1",
+        "title": "Implement Cache Eviction Policies",
+        "description": "Configure appropriate eviction policies.",
+        "priority": "medium",
+        "implementation": "Use LRU eviction with appropriate maxmemory settings."
+      }
+    ],
+    "Q-T-001": [
+      {
+        "id": "CM-Q-T-001-1",
+        "title": "Implement Message Signing",
+        "description": "Sign messages to detect tampering.",
+        "priority": "high",
+        "implementation": "Use HMAC signatures for message integrity."
+      }
+    ],
+    "Q-R-001": [
+      {
+        "id": "CM-Q-R-001-1",
+        "title": "Implement Dead Letter Queues",
+        "description": "Use DLQs to track failed message processing.",
+        "priority": "high",
+        "implementation": "Configure DLQ with appropriate retry policies."
+      }
+    ],
+    "Q-I-001": [
+      {
+        "id": "CM-Q-I-001-1",
+        "title": "Enable Queue Encryption",
+        "description": "Encrypt messages at rest and in transit.",
+        "priority": "high",
+        "implementation": "Enable server-side encryption and TLS."
+      }
+    ],
+    "Q-D-001": [
+      {
+        "id": "CM-Q-D-001-1",
+        "title": "Implement Queue Size Limits",
+        "description": "Configure queue size limits and alerts.",
+        "priority": "medium",
+        "implementation": "Set max message size and queue length limits."
+      }
+    ],
+    "CTR-T-001": [
+      {
+        "id": "CM-CTR-T-001-1",
+        "title": "Implement Image Signing",
+        "description": "Sign and verify container images.",
+        "priority": "critical",
+        "implementation": "Use Docker Content Trust or Sigstore."
+      },
+      {
+        "id": "CM-CTR-T-001-2",
+        "title": "Use Trusted Base Images",
+        "description": "Only use verified base images from trusted registries.",
+        "priority": "critical",
+        "implementation": "Use official images, scan for vulnerabilities."
+      }
+    ],
+    "CTR-I-001": [
+      {
+        "id": "CM-CTR-I-001-1",
+        "title": "Use Secret Management",
+        "description": "Use dedicated secret management for containers.",
+        "priority": "critical",
+        "implementation": "Use Kubernetes Secrets, Vault, or cloud secret managers."
+      }
+    ],
+    "CTR-D-001": [
+      {
+        "id": "CM-CTR-D-001-1",
+        "title": "Implement Resource Limits",
+        "description": "Set CPU and memory limits for containers.",
+        "priority": "high",
+        "implementation": "Configure resource requests and limits in manifests."
+      }
+    ],
+    "CTR-E-001": [
+      {
+        "id": "CM-CTR-E-001-1",
+        "title": "Run as Non-Root",
+        "description": "Configure containers to run as non-root user.",
+        "priority": "critical",
+        "implementation": "Set runAsNonRoot and runAsUser in security context."
+      },
+      {
+        "id": "CM-CTR-E-001-2",
+        "title": "Enable Security Contexts",
+        "description": "Configure restrictive security contexts.",
+        "priority": "critical",
+        "implementation": "Disable privilege escalation, drop capabilities."
+      }
+    ],
+    "FN-T-001": [
+      {
+        "id": "CM-FN-T-001-1",
+        "title": "Implement Deployment Protection",
+        "description": "Protect function deployment with approval workflows.",
+        "priority": "high",
+        "implementation": "Use CI/CD with manual approval for production."
+      }
+    ],
+    "FN-I-001": [
+      {
+        "id": "CM-FN-I-001-1",
+        "title": "Use Secret References",
+        "description": "Reference secrets from secret manager, not environment variables.",
+        "priority": "critical",
+        "implementation": "Use AWS Secrets Manager or Parameter Store references."
+      }
+    ],
+    "FN-D-001": [
+      {
+        "id": "CM-FN-D-001-1",
+        "title": "Configure Reserved Concurrency",
+        "description": "Set reserved concurrency for critical functions.",
+        "priority": "medium",
+        "implementation": "Configure reserved concurrency limits per function."
+      }
+    ],
+    "FN-E-001": [
+      {
+        "id": "CM-FN-E-001-1",
+        "title": "Apply Least Privilege IAM",
+        "description": "Use minimal IAM permissions for function roles.",
+        "priority": "critical",
+        "implementation": "Create function-specific roles with exact permissions needed."
+      }
+    ],
+    "CDN-T-001": [
+      {
+        "id": "CM-CDN-T-001-1",
+        "title": "Implement Cache Key Normalization",
+        "description": "Normalize cache keys to prevent poisoning.",
+        "priority": "high",
+        "implementation": "Configure consistent query string and header handling."
+      }
+    ],
+    "CDN-I-001": [
+      {
+        "id": "CM-CDN-I-001-1",
+        "title": "Hide Origin Server",
+        "description": "Protect origin server IP from exposure.",
+        "priority": "high",
+        "implementation": "Use origin shield, restrict origin to CDN IPs only."
+      }
+    ],
+    "CDN-D-001": [
+      {
+        "id": "CM-CDN-D-001-1",
+        "title": "Configure Origin Protection",
+        "description": "Implement origin-level rate limiting.",
+        "priority": "high",
+        "implementation": "Use WAF rules and origin request limits."
+      }
+    ],
+    "DF-T-001": [
+      {
+        "id": "CM-DF-T-001-1",
+        "title": "Implement TLS Everywhere",
+        "description": "Encrypt all data flows with TLS.",
+        "priority": "critical",
+        "implementation": "Use TLS 1.2+ for all internal and external communications."
+      }
+    ],
+    "DF-I-001": [
+      {
+        "id": "CM-DF-I-001-1",
+        "title": "Implement Network Segmentation",
+        "description": "Segment networks to limit exposure.",
+        "priority": "high",
+        "implementation": "Use VPCs, subnets, and security groups for segmentation."
+      }
+    ],
+    "DF-R-001": [
+      {
+        "id": "CM-DF-R-001-1",
+        "title": "Implement Flow Logging",
+        "description": "Log all network flows for audit trail.",
+        "priority": "high",
+        "implementation": "Enable VPC Flow Logs or network monitoring."
+      }
+    ],
+    "TB-S-001": [
+      {
+        "id": "CM-TB-S-001-1",
+        "title": "Implement Zero Trust Architecture",
+        "description": "Verify all requests regardless of network location.",
+        "priority": "critical",
+        "implementation": "Implement identity-based access controls for all services."
+      }
+    ],
+    "TB-E-001": [
+      {
+        "id": "CM-TB-E-001-1",
+        "title": "Implement Lateral Movement Prevention",
+        "description": "Limit ability to move between trust zones.",
+        "priority": "critical",
+        "implementation": "Use micro-segmentation and service mesh for control."
+      }
+    ]
+  }
+}
